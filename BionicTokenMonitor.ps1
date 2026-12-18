@@ -168,6 +168,13 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
+# single-instance guard: desktop shortcut / double-launch must not stack windows
+$script:singleInstanceMutex = New-Object System.Threading.Mutex($false, 'Local\BionicTokenMonitorSI')
+if (-not $script:singleInstanceMutex.WaitOne(0)) {
+    [void][Windows.Forms.MessageBox]::Show('Bionic Token Monitor is already running - check the system tray.', 'Bionic Token Monitor', 'OK', 'Information')
+    exit 0
+}
+
 $script:fileState = @{}
 $script:lastRecentCount = -1
 $script:currentDay = Get-Date -Format 'yyyy-MM-dd'

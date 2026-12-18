@@ -47,9 +47,12 @@ The `.bat` passes `-ExecutionPolicy Bypass` for you. The app reads logs with sha
 ## Release checksums (SHA256, 2026-12-18)
 
 ```
-B3EA2A041215CF3C821B8E8DF8B84445D298B328537454AFA6BBD0F13DA8F364  BionicTokenMonitor.ps1
+2C6403088D27CF17D918DBDF909CF081EBC599E1B8F9BD963A1866FCB177FBF0  BionicTokenMonitor.ps1
 85E067D327839D4B9E6497D5DDA45BFFB5756A166EBC1F4650E385A8EAD446E3  Start-BionicTokenMonitor.bat
+99BBBCE153215E372B8E05CF5BAA9291B10908F9D5CA7D5228074FCAA9351946  btm-icon.ico
 ```
+
+`btm-icon.ico` is the app's branded icon (the signature plateau-drops-to-zero chart line) — use it as the IconLocation of a desktop shortcut. The app also carries a single-instance mutex: launching twice shows "already running" instead of stacking windows.
 
 ## License & signature
 
